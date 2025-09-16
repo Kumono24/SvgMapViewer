@@ -3,23 +3,21 @@
     <!-- 展示区 -->
     <div
       class="map-view"
-      @mousedown="startDrag" 
-      @mousemove="dragging" 
+      @mousedown="startDrag"
+      @mousemove="dragging"
       @mouseup="endDrag"
       @mouseleave="endDrag"
       @wheel.prevent="zoomWheel"
     >
       <!-- SVG 渲染 -->
-      <div v-html="svgContent"
-           :style="transformStyle">
-      </div>
+      <div v-html="svgContent" :style="transformStyle"></div>
     </div>
 
     <!-- 工具栏：楼层切换 -->
     <div class="toolbox">
       <h3>楼层切换</h3>
-      <button @click="() => loadSVG('./public/floor1.svg')">楼层 1</button>
-      <button @click="() => loadSVG('./public/floor2.svg')">楼层 2</button>
+      <button @click="() => loadSVG('floor1.svg')">楼层 1</button>
+      <button @click="() => loadSVG('floor2.svg')">楼层 2</button>
       <h3>视图控制</h3>
       <button @click="resetView">重置</button>
     </div>
@@ -86,9 +84,18 @@ const transformStyle = computed(() => {
 // 动态加载 SVG 文件
 const loadSVG = (fileName) => {
   fetch('/' + fileName)
-    .then(res => res.text())
-    .then(data => {
+    .then((res) => {
+      if (!res.ok) {
+        throw new Error(`无法加载 SVG 文件: ${fileName}`)
+      }
+      return res.text()
+    })
+    .then((data) => {
       svgContent.value = data
+    })
+    .catch((error) => {
+      console.error('SVG 加载错误:', error)
+      svgContent.value = `<div style="color: red; padding: 20px;">无法加载地图文件，请检查文件路径是否正确。</div>`
     })
 }
 
@@ -116,7 +123,7 @@ onMounted(() => {
   flex: 1;
   border: 1px solid #ccc;
   height: 600px;
-  overflow: hidden; 
+  overflow: hidden;
   cursor: grab;
 }
 
@@ -142,5 +149,4 @@ onMounted(() => {
   -moz-user-select: none;
   -ms-user-select: none;
 }
-
 </style>
