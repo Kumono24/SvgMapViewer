@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "allowSyntheticDefaultImports": true,
+    "checkJs": false,
+    "baseUrl": ".",
+    "paths": { "@/*": ["src/*"] },
+    "types": ["vue"]
+  },
+  "include": ["src/**/*.js","src/**/*.vue"],
+  "exclude": ["node_modules","dist"],
+  "vueCompilerOptions": {
+    "globalTypesPath": "./node_modules/vue/macros-global.d.ts"
+  }
+}
